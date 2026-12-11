@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inky · investor deck · pre-seed</title>
+<!--
+  Inky investor deck (PDF: docs/pitch/inky-pitch.pdf). Read cold, without a presenter.
+  Stage deck: stage.html (docs/pitch/inky-stage-6.pdf). Technical deck: index.html (docs/pitch/inky-pitch-full.pdf).
+  Model numbers: eval/lemonade_bench.md, eval/lemonade_runs/heldout.jsonl, training/MODEL_CARD.md.
+  External numbers are cited on each slide.
+-->
+<style>
+@font-face { font-family: 'Source Serif 4'; src: url('assets/fonts/source-serif-4-latin.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Geist'; src: url('assets/fonts/geist-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Geist Mono'; src: url('assets/fonts/geist-mono-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+
+:root {
+  --bg: #0b0b0f; --paper: #fafafa; --body: #d4d4d8; --muted: #a1a1aa; --dim: #8b8b95;
+  --line: #26262e; --panel: #131318; --accent: #7fcfa4; --bad: #f2827b; --neu: #b8b8c2;
+  --serif: 'Source Serif 4', Georgia, serif; --sans: 'Geist', 'Helvetica Neue', sans-serif; --mono: 'Geist Mono', ui-monospace, monospace;
+  --pad: 120px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+@page { size: 1920px 1080px; margin: 0; }
+html, body { background: #050507; color: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.deck { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 0; zoom: var(--z, .5); }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); flex: none; }
+@media print {
+  html, body { background: var(--bg); width: 1920px; }
+  .deck { display: block; padding: 0; gap: 0; zoom: 1 !important; }
+  .slide { break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+}
+.slide::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(1200px 700px at 85% 0%, rgba(127,207,164,.05), transparent 60%); }
+
+/* frame */
+.chrome { position: absolute; left: var(--pad); right: var(--pad); top: 56px; display: flex; justify-content: space-between;
+  font: 500 20px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.chrome b { color: var(--accent); font-weight: 500; }
+.src { position: absolute; left: var(--pad); right: var(--pad); bottom: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+  font: 400 18px/1.45 var(--mono); color: var(--dim); }
+.src b { color: var(--muted); font-weight: 500; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+.h { position: absolute; left: var(--pad); top: 122px; width: 1680px; font-size: 72px; line-height: 1.08; }
+.h em { font-style: normal; color: var(--accent); }
+.sub { position: absolute; left: var(--pad); top: 230px; width: 1500px; font: 400 34px/1.42 var(--sans); color: var(--body); }
+.sub b { color: var(--paper); font-weight: 500; }
+.kick { font: 500 22px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+
+/* verdict stamps: the deck's one motif */
+.v { display: inline-block; font: 500 22px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px 9px;
+  border-radius: 8px; border: 1.5px solid; white-space: nowrap; }
+.v.on { color: var(--accent); border-color: rgba(127,207,164,.6); background: rgba(127,207,164,.08); }
+.v.off { color: var(--bad); border-color: rgba(242,130,123,.55); background: rgba(242,130,123,.07); }
+.v.neu { color: var(--neu); border-color: rgba(184,184,194,.45); background: rgba(184,184,194,.06); }
+.v.x::after { content: ' · wrong'; color: var(--paper); }
+
+.shot { position: absolute; overflow: hidden; border-radius: 20px; background: #000;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 90px rgba(0,0,0,.55); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+q { quotes: '“' '”'; }
+
+/* 1. cover */
+.s1 .kick { position: absolute; left: var(--pad); top: 120px; }
+.s1 h1 { position: absolute; left: var(--pad); top: 176px; font-size: 128px; line-height: 1.02; letter-spacing: -0.035em; width: 1700px; }
+.s1 h1 i { font-style: normal; color: var(--muted); }
+.s1 h1 span { color: var(--accent); }
+.s1 .sub { top: 492px; width: 1360px; font-size: 34px; }
+.s1 .shot { left: var(--pad); top: 660px; width: 1500px; height: 330px; border-radius: 18px; }
+.links { position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; display: flex; gap: 56px;
+  font: 500 22px/1 var(--mono); color: var(--accent); white-space: nowrap; }
+.links span { color: var(--dim); font-weight: 400; }
+
+/* 2. problem */
+.decay { position: absolute; left: var(--pad); top: 350px; width: 1040px; }
+.decay .row { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 28px; margin-bottom: 34px; }
+.decay .yr { font: 500 24px/1.2 var(--mono); color: var(--dim); letter-spacing: .04em; }
+.decay .bar { height: 104px; border-radius: 10px; background: #2a2a33; display: flex; align-items: center; padding-left: 28px;
+  font: 500 44px/1 var(--serif); color: var(--paper); }
+.decay .row.now .bar { background: var(--accent); color: #0b0b0f; }
+.decay .row.now .yr { color: var(--accent); }
+.decay .cap { margin-top: 8px; font: 400 24px/1.4 var(--sans); color: var(--muted); padding-left: 238px; }
+.resume { position: absolute; left: 1290px; top: 350px; width: 510px; border-left: 2px solid var(--line); padding-left: 48px; }
+.resume b { display: block; font: 500 128px/0.95 var(--serif); letter-spacing: -0.03em; }
+.resume b small { font-size: 52px; color: var(--muted); }
+.resume p { margin-top: 22px; font: 400 28px/1.4 var(--sans); color: var(--body); }
+.resume p.so { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); font: 500 34px/1.3 var(--serif); color: var(--paper); }
+
+/* 3. same youtube */
+.yt { position: absolute; left: var(--pad); right: var(--pad); top: 318px; border-collapse: collapse; width: 1680px; }
+.yt caption { caption-side: top; text-align: left; font: 500 22px/1 var(--mono); color: var(--muted); padding-bottom: 22px; letter-spacing: .02em; }
+.yt caption b { color: var(--paper); font-weight: 500; }
+.yt th { text-align: left; font: 500 18px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding: 0 0 14px; }
+.yt td { padding: 15px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.yt td.t { font: 400 32px/1.2 var(--sans); color: var(--paper); width: 900px; }
+.yt td.t span { color: var(--dim); }
+.yt td.ms { font: 400 22px/1 var(--mono); color: var(--dim); text-align: right; }
+.yt tr.hit td.t::after { content: 'sounds like study, isn\'t'; display: block; margin-top: 8px; font: 500 17px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bad); }
+.verdict3 { position: absolute; left: var(--pad); right: var(--pad); top: 770px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.verdict3 b { display: block; font: 500 54px/1 var(--serif); }
+.verdict3 b.r { color: var(--bad); }
+.verdict3 span { display: block; margin-top: 12px; font: 400 26px/1.42 var(--sans); color: var(--body); }
+
+/* 4. one picture */
+.s4 .shot { left: var(--pad); top: 300px; width: 1680px; height: 560px; }
+.ann { position: absolute; font: 500 21px/1.42 var(--mono); color: var(--paper); background: rgba(11,11,15,.88); border: 1px solid rgba(127,207,164,.5);
+  border-radius: 10px; padding: 14px 18px; width: 380px; }
+.ann b { display: block; color: var(--accent); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: 17px; margin-bottom: 6px; }
+.ann::before { content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(127,207,164,.25); }
+.ann.a1::before { left: -48px; top: 26px; }
+.ann.a2::before { left: 0px; top: -100px; }
+.ann.a3::before { right: -48px; top: 26px; }
+.s4 .foot { position: absolute; left: var(--pad); top: 900px; width: 1680px; display: flex; gap: 60px; font: 400 26px/1.42 var(--sans); color: var(--body); }
+.s4 .foot div { flex: 1; border-top: 2px solid var(--line); padding-top: 18px; }
+.s4 .foot b { color: var(--paper); font-weight: 500; }
+
+/* 5. how it works */
+.steps { position: absolute; left: var(--pad); right: var(--pad); top: 270px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.step .n { font: 500 22px/1 var(--mono); color: var(--accent); letter-spacing: .14em; }
+.step h3 { margin-top: 14px; font-size: 46px; line-height: 1.08; }
+.step p { margin-top: 14px; font: 400 25px/1.42 var(--sans); color: var(--body); min-height: 142px; }
+.step .card { margin-top: 18px; height: 330px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); padding: 26px 28px; position: relative; overflow: hidden; }
+.card .say { font: italic 500 40px/1.2 var(--serif); color: var(--paper); }
+.card .meta { margin-top: 18px; font: 400 20px/1.5 var(--mono); color: var(--dim); }
+.feed { display: grid; gap: 14px; }
+.feed div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; font: 400 21px/1.4 var(--mono); color: var(--body);
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.feed div:last-child { border-bottom: 0; padding-bottom: 0; }
+.feed small { display: block; color: var(--dim); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.feed .v { font-size: 18px; padding: 8px 10px 7px; }
+.ladder { display: grid; gap: 12px; }
+.ladder div { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ladder div:last-child { border-bottom: 0; }
+.ladder i { font: 500 20px/1 var(--mono); font-style: normal; color: var(--bad); }
+.ladder p { margin: 0; min-height: 0; font: 400 22px/1.4 var(--sans); color: var(--body); }
+.ladder p q { font: italic 500 24px/1.2 var(--serif); color: var(--paper); }
+.s5 .after { position: absolute; left: var(--pad); right: var(--pad); top: 910px; display: flex; gap: 40px; font: 400 25px/1.42 var(--sans); color: var(--body); }
+.s5 .after div { flex: 1; border-left: 2px solid var(--accent); padding-left: 20px; }
+.s5 .after b { color: var(--paper); font-weight: 500; }
+
+/* 6. moat chart */
+.chart { position: absolute; left: var(--pad); top: 312px; width: 1080px; }
+.chart .ttl { font: 500 20px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 22px; }
+.chart .r { display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 22px; margin-bottom: 14px; }
+.chart .lab { font: 400 23px/1.2 var(--sans); color: var(--body); text-align: right; }
+.chart .lab small { display: block; font: 400 16px/1.3 var(--mono); color: var(--dim); margin-top: 3px; }
+.chart .trk { position: relative; height: 52px; }
+.chart .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #3a3a44; }
+.chart .val { position: absolute; top: 50%; transform: translateY(-50%); font: 500 24px/1 var(--mono); color: var(--body); padding-left: 14px; }
+.chart .r.us .fill { background: var(--accent); }
+.chart .r.us .lab { color: var(--paper); font-weight: 500; }
+.chart .r.us .val { color: var(--accent); }
+.chart .r.op .fill { background: #8b8b95; }
+.chart .r.kw .fill { background: rgba(242,130,123,.55); }
+.chart .axis { margin-left: 352px; position: relative; height: 26px; border-top: 1px solid var(--line); font: 400 16px/1 var(--mono); color: var(--dim); }
+.chart .axis span { position: absolute; top: 8px; transform: translateX(-50%); }
+.tiles { position: absolute; left: 1290px; top: 312px; width: 510px; display: grid; gap: 26px; }
+.tiles div { border-top: 2px solid var(--accent); padding-top: 16px; }
+.tiles b { display: block; font: 500 58px/1 var(--serif); }
+.tiles b small { font-size: 30px; color: var(--muted); font-weight: 400; }
+.tiles span i { white-space: nowrap; }
+.tiles span { display: block; margin-top: 10px; font: 400 22px/1.42 var(--sans); color: var(--body); }
+.tiles span i { font-style: normal; color: var(--dim); }
+
+/* 7. private + cost */
+.two { position: absolute; left: var(--pad); right: var(--pad); top: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.two .col { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 40px 44px; height: 560px; }
+.two .col .kick { font-size: 19px; }
+.two h3 { margin-top: 16px; font-size: 44px; line-height: 1.1; }
+.sees { margin-top: 30px; display: grid; gap: 0; }
+.sees div { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); font: 400 27px/1.2 var(--sans); color: var(--body); }
+.sees div em { font-style: normal; font: 500 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.sees div em.y { color: var(--accent); }
+.sees div em.n { color: var(--dim); }
+.cost { margin-top: 30px; display: grid; gap: 22px; }
+.cost .lane { border-radius: 14px; padding: 22px 26px; border: 1px solid var(--line); background: #0e0e13; }
+.cost .lane small { font: 500 18px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.cost .lane p { margin-top: 12px; font: 400 26px/1.42 var(--sans); color: var(--body); }
+.cost .lane.us { border-color: rgba(127,207,164,.5); background: rgba(127,207,164,.06); }
+.cost .lane.us small { color: var(--accent); }
+.cost .lane p b { color: var(--paper); font-weight: 500; }
+
+/* 8. why now */
+.now3 { position: absolute; left: var(--pad); right: var(--pad); top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.now3 > div { border-top: 2px solid var(--line); padding-top: 24px; }
+.now3 > div.a { border-color: var(--accent); }
+.now3 .n { font: 500 20px/1 var(--mono); color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+.now3 h3 { margin-top: 16px; font-size: 44px; line-height: 1.1; }
+.now3 p { margin-top: 18px; font: 400 26px/1.45 var(--sans); color: var(--body); }
+.now3 p b { color: var(--paper); font-weight: 500; }
+.stack { position: absolute; left: var(--pad); right: var(--pad); top: 780px; display: flex; align-items: center; gap: 20px; font: 500 24px/1 var(--mono); color: var(--body); }
+.stack .chip { padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.stack .chip.l { border-color: rgba(127,207,164,.5); color: var(--accent); background: rgba(127,207,164,.07); }
+.stack .chip.next { border-style: dashed; color: var(--body); }
+.stack i { font-style: normal; color: var(--dim); }
+
+/* 9. market */
+.big269 { position: absolute; left: var(--pad); top: 300px; width: 800px; }
+.big269 b { display: block; font: 500 230px/0.9 var(--serif); letter-spacing: -0.04em; color: var(--accent); }
+.big269 span { display: block; margin-top: 22px; font: 400 32px/1.35 var(--sans); color: var(--body); width: 720px; }
+.rings { position: absolute; left: 1000px; top: 300px; width: 800px; display: grid; gap: 22px; }
+.rings > div { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+.rings i { font: 500 22px/1.3 var(--mono); font-style: normal; color: var(--accent); }
+.rings h3 { font-size: 38px; line-height: 1.1; }
+.rings p { margin-top: 10px; font: 400 24px/1.4 var(--sans); color: var(--body); }
+
+/* 10. business */
+.plan { position: absolute; right: var(--pad); top: 140px; font: 500 18px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #0b0b0f; background: var(--neu); padding: 8px 12px; border-radius: 6px; }
+.tiers { position: absolute; left: var(--pad); right: var(--pad); top: 320px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.tier { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 34px 36px; height: 400px; }
+.tier.pro { border-color: rgba(127,207,164,.55); }
+.tier small { font: 500 19px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.tier.pro small { color: var(--accent); }
+.tier h3 { margin-top: 14px; font-size: 46px; line-height: 1.1; }
+.tier ul { margin-top: 20px; list-style: none; display: grid; gap: 12px; }
+.tier li { font: 400 25px/1.42 var(--sans); color: var(--body); padding-left: 26px; position: relative; }
+.tier li::before { content: ''; position: absolute; left: 0; top: 14px; width: 10px; height: 2px; background: var(--accent); }
+.econ { position: absolute; left: var(--pad); right: var(--pad); top: 770px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.econ div { border-top: 2px solid var(--accent); padding-top: 16px; }
+.econ b { display: block; font: 500 36px/1.1 var(--serif); }
+.econ span { display: block; margin-top: 10px; font: 400 23px/1.4 var(--sans); color: var(--body); }
+
+/* 11. 2x2 */
+.grid2 { position: absolute; left: 300px; top: 320px; width: 1160px; height: 600px; }
+.grid2 .q { position: absolute; width: 50%; height: 50%; border: 1px solid var(--line); padding: 28px 32px; }
+.grid2 .q.tl { left: 0; top: 0; } .grid2 .q.tr { left: 50%; top: 0; } .grid2 .q.bl { left: 0; top: 50%; } .grid2 .q.br { left: 50%; top: 50%; }
+.grid2 .band { position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: rgba(255,255,255,.025); border: 1px solid var(--line); padding: 36px 34px;
+  display: flex; flex-direction: column; justify-content: center; }
+.grid2 .band h3 { font-size: 40px; }
+.grid2 .band p { margin-top: 16px; font: 400 25px/1.45 var(--sans); color: var(--body); }
+.grid2 .band .names { margin-top: 22px; display: flex; flex-wrap: nowrap; gap: 10px; }
+.grid2 .band .names span { font: 500 19px/1 var(--mono); color: var(--paper); border: 1px solid #3a3a44; border-radius: 999px; padding: 10px 16px; }
+.grid2 .q h3 { font-size: 34px; }
+.grid2 .q p { margin-top: 12px; font: 400 23px/1.4 var(--sans); color: var(--body); }
+.grid2 .q.br { background: rgba(127,207,164,.08); border-color: rgba(127,207,164,.6); }
+.grid2 .q.br h3 { color: var(--accent); font-size: 48px; }
+.ax { position: absolute; font: 500 19px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.ax.x1 { left: 300px; top: 940px; } .ax.x2 { left: 880px; top: 940px; }
+.ax.y1 { left: 120px; top: 340px; width: 160px; text-align: right; } .ax.y2 { left: 120px; top: 640px; width: 160px; text-align: right; }
+.side { position: absolute; left: 1510px; top: 320px; width: 290px; font: 400 23px/1.45 var(--sans); color: var(--body); }
+.side b { display: block; font: 500 20px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.side p + b { margin-top: 30px; }
+
+/* 12. roadmap + team */
+.built { position: absolute; left: var(--pad); top: 290px; width: 760px; }
+.built .kick { font-size: 17px; letter-spacing: .1em; white-space: nowrap; }
+.built ul { margin-top: 18px; list-style: none; }
+.built li { padding: 15px 0; border-top: 1px solid var(--line); font: 400 26px/1.4 var(--sans); color: var(--body); display: flex; justify-content: space-between; gap: 20px; }
+.built li b { color: var(--paper); font-weight: 500; }
+.built li span { font: 400 19px/1.3 var(--mono); color: var(--dim); text-align: right; }
+.road { position: absolute; left: 1000px; top: 290px; width: 800px; }
+.road .kick { font-size: 19px; }
+.road .st { margin-top: 18px; display: grid; gap: 0; }
+.road .st div { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 15px 0; border-top: 1px solid var(--line); }
+.road .st i { font: 500 20px/1.3 var(--mono); font-style: normal; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+.road .st p { font: 400 25px/1.42 var(--sans); color: var(--body); }
+.road .st p b { color: var(--paper); font-weight: 500; }
+.team { position: absolute; left: var(--pad); right: var(--pad); top: 840px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.team div { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; }
+.team b { display: block; font: 500 34px/1.1 var(--serif); }
+.team span { display: block; margin-top: 8px; font: 400 21px/1.42 var(--mono); color: var(--muted); }
+
+/* 13. ask */
+.s13 .kick { position: absolute; left: var(--pad); top: 130px; }
+.s13 h1 { position: absolute; left: var(--pad); top: 190px; width: 1500px; font-size: 92px; line-height: 1.06; letter-spacing: -0.03em; }
+.s13 h1 em { font-style: normal; color: var(--accent); }
+.asks { position: absolute; left: var(--pad); right: var(--pad); top: 470px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.asks div { border-top: 2px solid var(--accent); padding-top: 20px; }
+.asks b { display: block; font: 500 38px/1.15 var(--serif); }
+.asks span { display: block; margin-top: 12px; font: 400 25px/1.42 var(--sans); color: var(--body); }
+.s13 .last { position: absolute; left: var(--pad); top: 760px; display: flex; align-items: center; gap: 28px; }
+.s13 .last q { font: italic 500 46px/1.2 var(--serif); color: var(--paper); }
+.s13 .last span { font: 400 20px/1.3 var(--mono); color: var(--dim); }
+.s13 .links { font-size: 22px; bottom: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 · cover -->
+<section class="slide s1">
+  <div class="chrome"><span><b>Inky</b> · pre-seed</span><span>December 2026</span></div>
+  <div class="kick">Focus coach · runs on the laptop</div>
+  <h1>Blockers ask <i>which app.</i><br>Inky asks <span>what for.</span></h1>
+  <p class="sub">Inky lives in the MacBook notch. You tell it your task. It judges every app switch on your laptop, and the phone apps you choose to watch, against that task. When you slip, it talks you back to work out loud. The AI runs on your own machine.</p>
+  <div class="shot"><img src="../../readme/hero-notch.png" alt="Inky in the MacBook notch saying: Netflix. During a Pomodoro. Daring."></div>
+  <div class="links"><div>github.com/Inky-Hack/inky</div><div><span>site</span> inky-hack.github.io/inky/site</div></div>
+</section>
+
+<!-- 2 · problem -->
+<section class="slide s2">
+  <div class="chrome"><span><b>Inky</b> · the problem</span><span>02</span></div>
+  <h2 class="h">On average, our attention leaves a screen after 47 seconds. Interrupted work can take 23 minutes to resume.</h2>
+  <div class="decay">
+    <div class="row"><span class="yr">2004</span><div class="bar" style="width:100%">2½ min</div></div>
+    <div class="row"><span class="yr">2012</span><div class="bar" style="width:50%">75 s</div></div>
+    <div class="row now"><span class="yr">by 2023</span><div class="bar" style="width:31.3%">47 s</div></div>
+    <p class="cap">Average time people keep their attention on one screen before switching, in Gloria Mark's studies at UC Irvine.</p>
+  </div>
+  <div class="resume">
+    <b>23<small> min</small></b>
+    <p>The average wait before interrupted work was picked up again, in Mark's study of office workers. It counts only work resumed the same day.</p>
+    <p class="so">Inky's job is to catch the switch while getting back is still easy.</p>
+  </div>
+  <div class="src"><b>Sources:</b> Gloria Mark, <i>Attention Span</i> (2023), figures as quoted by University of California News, 2023 (universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone) · 23 min 15 s: Gloria Mark interviewed in Gallup Business Journal, 8 June 2006 (news.gallup.com/businessjournal/23146).</div>
+</section>
+
+<!-- 3 · why blockers fail -->
+<section class="slide s3">
+  <div class="chrome"><span><b>Inky</b> · why blockers fail</span><span>03</span></div>
+  <h2 class="h">One task, four YouTube videos, three right answers.<br>Keyword rules get two of them wrong.</h2>
+  <table class="yt">
+    <caption>Task the student set: <b>biology exam revision: cell respiration</b></caption>
+    <tr><th>Window title in Chrome</th><th>Our keyword baseline</th><th>Inky</th><th style="text-align:right">Inky's time</th></tr>
+    <tr><td class="t">The Krebs Cycle Rap (mnemonic) <span>– YouTube</span></td><td><span class="v off x">off task</span></td><td><span class="v on">on task</span></td><td class="ms">84 ms</td></tr>
+    <tr class="hit"><td class="t">How I study 12 hours a day without burnout <span>– YouTube</span></td><td><span class="v off">off task</span></td><td><span class="v off">off task</span></td><td class="ms">86 ms</td></tr>
+    <tr><td class="t">Dune: Part Two | Official Trailer <span>– YouTube</span></td><td><span class="v off">off task</span></td><td><span class="v off">off task</span></td><td class="ms">86 ms</td></tr>
+    <tr><td class="t">lofi hip hop radio, beats to study to <span>– YouTube</span></td><td><span class="v off x">off task</span></td><td><span class="v neu">neutral</span></td><td class="ms">80 ms</td></tr>
+  </table>
+  <div class="verdict3">
+    <div><b class="r">Keyword rules miss 55% of slips</b><span>On 317 app switches from 56 tasks they had never seen, they get 61.83% right. Block YouTube and you block the lecture. Allow it and the trailer gets through.</span></div>
+    <div><b>Judge relevance instead</b><span>Inky asks one question about each switch: does this help with the task you set? The same site can be the lecture or the slip.</span></div>
+  </div>
+  <div class="src"><b>Data:</b> rows from our held-out set (training/heldout_eval.jsonl), never used in training. Inky's answers and times measured in AMD Lemonade on a MacBook Air M2 (eval/lemonade_runs/heldout.jsonl). Keyword rules: eval/rules.py; 317-switch figures: eval/lemonade_bench.md.</div>
+</section>
+
+<!-- 4 · one picture -->
+<section class="slide s4">
+  <div class="chrome"><span><b>Inky</b> · the product</span><span>04</span></div>
+  <h2 class="h">A coach in the notch who knows<br>what you said you'd do.</h2>
+  <div class="shot"><img src="assets/ink-l2.jpg" alt="Inky hanging from an ink spill in the MacBook notch, saying: Netflix again. Are you still watching? Yes. Sadly. A Netflix window is open." style="object-view-box: inset(0px 0px 413px 0px)"></div>
+  <div class="ann a1" style="left: 690px; top: 640px;"><b>Inky</b>A dry British ink drop. He gets crosser with every slip.</div>
+  <div class="ann a2" style="left: 1420px; top: 560px; width: 360px;"><b>All he reads</b>The app name and the window title. No camera, no screenshots.</div>
+  <div class="ann a3" style="left: 160px; top: 440px;"><b>Spoken out loud</b>One of 649 pre-made voice clips, chosen for the app, the slip and the level.</div>
+  <div class="foot">
+    <div><b>Laptop and phone.</b> A native Mac app watches the front window. On the iPhone, Shortcuts reports when you open the apps you chose to watch. An NFC tag starts the session.</div>
+    <div><b>You can talk back.</b> Hold a key and argue your case. If you quit early, Inky wants a reason.</div>
+  </div>
+</section>
+
+<!-- 5 · how it works -->
+<section class="slide s5">
+  <div class="chrome"><span><b>Inky</b> · how it works</span><span>05</span></div>
+  <h2 class="h">Say the task once. Inky judges every switch after that.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">01 · SAY IT</div>
+      <h3>You name the task</h3>
+      <p>Tap the NFC tag, hold ⌥Space and say it. Speech to text runs locally.</p>
+      <div class="card"><div class="say"><q>Stats assignment, two Pomodoros.</q></div><div class="meta">task set · two 25-minute Pomodoros<br>phone and laptop now watched<br><br>example session</div></div>
+    </div>
+    <div class="step">
+      <div class="n">02 · JUDGE IT</div>
+      <h3>Every switch gets a verdict</h3>
+      <p>Our own model, Gremlin-Judge, reads the task, the app and the window title and answers in one word.</p>
+      <div class="card feed">
+        <div><span><small>laptop · Chrome</small>Lecture 7: Regression</span><span class="v on">on task</span></div>
+        <div><span><small>laptop · Spotify</small>Deep Focus playlist</span><span class="v neu">neutral</span></div>
+        <div><span><small>phone</small>TikTok</span><span class="v off">off task</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="n">03 · SAY SO</div>
+      <h3>Inky talks you back</h3>
+      <p>Out loud, in character. Each slip raises the level, and from level 2 Inky stops just talking.</p>
+      <div class="card ladder">
+        <div><i>L1</i><p><q>Ah, TikTok. The famous study aid.</q></p></div>
+        <div><i>L2</i><p>Minimises the window, or sends the phone back to Inky's page.</p></div>
+        <div><i>L3</i><p>A drop falls and splashes ink across the screen.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="after">
+    <div><b>Argue back.</b> Say it's research, hear <q><i>Research. On TikTok. Sure.</i></q> A fair case gets let off.</div>
+    <div><b>Quitting takes a reason.</b> If it's weak, Inky offers a deal. The reason goes on the report.</div>
+    <div><b>Report card.</b> Focus minutes, slips and your worst app at the end of every session.</div>
+  </div>
+</section>
+
+<!-- 6 · moat -->
+<section class="slide s6">
+  <div class="chrome"><span><b>Inky</b> · the moat</span><span>06</span></div>
+  <h2 class="h">Our own 510 MB model matches Claude Opus 5.5.<br><em>On a laptop, offline, at about 1/14 of the latency.</em></h2>
+  <div class="chart">
+    <div class="ttl">Accuracy on 317 app switches · 56 tasks no model trained on</div>
+    <div class="r kw"><div class="lab">Keyword rules</div><div class="trk"><div class="fill" style="width:51.5%"></div><span class="val" style="left:51.5%">61.83%</span></div></div>
+    <div class="r"><div class="lab">Qwen3.5-0.8B, untrained<small>our base model</small></div><div class="trk"><div class="fill" style="width:38.9%"></div><span class="val" style="left:38.9%">46.69%</span></div></div>
+    <div class="r"><div class="lab">Qwen3-32B<small>18 examples in the prompt</small></div><div class="trk"><div class="fill" style="width:77.8%"></div><span class="val" style="left:77.8%">93.38%</span></div></div>
+    <div class="r"><div class="lab">GLM-5.3<small>cloud</small></div><div class="trk"><div class="fill" style="width:79.4%"></div><span class="val" style="left:79.4%">95.27%</span></div></div>
+    <div class="r op"><div class="lab">Claude Opus 5.5<small>cloud</small></div><div class="trk"><div class="fill" style="width:82.3%"></div><span class="val" style="left:82.3%">98.74%</span></div></div>
+    <div class="r us"><div class="lab">Gremlin-Judge<small>ours · Lemonade on an M2</small></div><div class="trk"><div class="fill" style="width:82.8%"></div><span class="val" style="left:82.8%">99.37%</span></div></div>
+    <div class="axis"><span style="left:0">0%</span><span style="left:41.67%">50%</span><span style="left:83.33%">100%</span></div>
+  </div>
+  <div class="tiles">
+    <div><b>0 <small>of 127</small></b><span>slips in the test set missed. <i>Opus 5.5 missed 2.</i></span></div>
+    <div><b>85 <small>ms</small></b><span>median per decision on the laptop. <i>Opus 5.5: 1,202 ms, in the cloud.</i></span></div>
+    <div><b>1.3 <small>GB</small></b><span>peak memory on an 8 GB MacBook Air. <i>Qwen3.5-0.8B, fine-tuned on 6,000 examples.</i></span></div>
+  </div>
+  <div class="src"><b>Data:</b> eval/lemonade_bench.md (Gremlin-Judge and keyword rules, AMD Lemonade 2026.50.10, MacBook Air M2, 11 Dec 2026) · training/MODEL_CARD.md (other models, same 317 rows). In the training run on the same rows, Gremlin-Judge scored 99.05% and missed 1. Also 99/100 on adversarial traps and 97.56% on our held-out set.</div>
+</section>
+
+<!-- 7 · private + cost -->
+<section class="slide s7">
+  <div class="chrome"><span><b>Inky</b> · private by design</span><span>07</span></div>
+  <h2 class="h">Nothing leaves the laptop.<br>So one more user costs us almost nothing.</h2>
+  <div class="two">
+    <div class="col">
+      <div class="kick">What Inky sees</div>
+      <h3>Window titles are personal. They stay on the device.</h3>
+      <div class="sees">
+        <div>Front app's name<em class="y">read</em></div>
+        <div>Its window title<em class="y">read</em></div>
+        <div>Camera<em class="n">never</em></div>
+        <div>Screenshots<em class="n">never</em></div>
+        <div>Calls to the internet<em class="n">none · 127.0.0.1</em></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="kick">What it costs to serve</div>
+      <h3>The user's laptop does the AI work.</h3>
+      <div class="cost">
+        <div class="lane"><small>A cloud AI coach</small><p>Every switch is an API call. The more someone gets distracted, the more they cost to serve.</p></div>
+        <div class="lane us"><small>Inky</small><p>Every switch is 85 ms on the user's own chip. <b>Inference cost per user: about zero.</b> Margins look like ordinary software.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>Check it:</b> server/lemonade.py is the only model client and points at 127.0.0.1 · scripts/prove_offline.sh lists Inky's network connections with lsof · GET /proof counts every model call during a session.</div>
+</section>
+
+<!-- 8 · why now -->
+<section class="slide s8">
+  <div class="chrome"><span><b>Inky</b> · why now</span><span>08</span></div>
+  <h2 class="h">The judge can finally live on the laptop.</h2>
+  <div class="now3">
+    <div class="a"><div class="n">Small models</div><h3>A small, specialised model is enough</h3><p>A 0.8B model, fine-tuned for one question, matches a frontier model on that question. It fits next to your browser on an 8 GB laptop.</p></div>
+    <div><div class="n">Local serving</div><h3>AMD Lemonade runs models on the machine</h3><p>It serves models on 127.0.0.1 behind the same OpenAI-style API developers already use. Inky only speaks that API, and model names are settings.</p></div>
+    <div><div class="n">AI hardware</div><h3>NPUs ship in new laptops</h3><p>AMD's Ryzen AI 300 series puts an NPU rated at <b>up to 50 TOPS</b> in laptops. A judge this small is a natural fit for it.</p></div>
+  </div>
+  <div class="stack">
+    <span class="chip">Inky</span><i>→</i><span class="chip">OpenAI-style API</span><i>→</i><span class="chip l">AMD Lemonade</span><i>→</i><span class="chip">Apple M2 GPU · today</span><span class="chip next">Ryzen AI NPU · next, not yet tested</span>
+  </div>
+  <div class="src"><b>Sources:</b> AMD, Ryzen AI 300 series partner page (amd.com/en/partner/articles/ryzen-ai-300-series-processors.html) · Lemonade: github.com/lemonade-sdk/lemonade · model settings: server/config.py.</div>
+</section>
+
+<!-- 9 · market -->
+<section class="slide s9">
+  <div class="chrome"><span><b>Inky</b> · who it's for</span><span>09</span></div>
+  <h2 class="h">Start with students. There are 269 million.</h2>
+  <div class="big269"><b>269M</b><span>students in higher education worldwide in 2024, more than twice as many as in 2000.</span></div>
+  <div class="rings">
+    <div><i>01</i><div><h3>Students with a Mac and an iPhone</h3><p>Our first users. They work on a laptop with the phone beside it, a set task and a deadline.</p></div></div>
+    <div><i>02</i><div><h3>Bootcamps and universities</h3><p>They can roll Inky out to a whole cohort at once.</p></div></div>
+    <div><i>03</i><div><h3>Windows and Ryzen AI laptops, then everyone</h3><p>Most students aren't on a Mac. Windows is the path to the rest, and to anyone who works at a laptop.</p></div></div>
+  </div>
+  <div class="src"><b>Source:</b> UNESCO, Higher Education Global Trends Report, May 2026 (269 million in 2024), as reported by The PIE News, 12 May 2026 · UNESCO, Higher education: figures at a glance (264 million in 2023). We give no market size in dollars; we'll set one from design-partner pricing.</div>
+</section>
+
+<!-- 10 · business -->
+<section class="slide s10">
+  <div class="chrome"><span><b>Inky</b> · business model</span><span>10</span></div>
+  <div class="plan">Plan · not yet tested</div>
+  <h2 class="h">Free to start. Pro for the phone.<br>Universities buy it for a whole cohort.</h2>
+  <div class="tiers">
+    <div class="tier"><small>Free</small><h3>Inky on your Mac</h3><ul><li>The judge, every switch, on the laptop</li><li>Inky's voice and the three levels</li><li>A report card after each session</li></ul></div>
+    <div class="tier pro"><small>Pro · student price</small><h3>The full coach</h3><ul><li>The phone: the iPhone and the NFC tag</li><li>The full voice pack</li><li>Report history over weeks</li></ul></div>
+    <div class="tier"><small>B2B2C</small><h3>Universities and bootcamps</h3><ul><li>The institution pays for Pro for a whole cohort</li><li>Student data stays on each student's laptop</li></ul></div>
+  </div>
+  <div class="econ">
+    <div><b>About zero to serve</b><span>The model runs on the user's machine, so a new user adds no inference bill.</span></div>
+    <div><b>Personality spreads it</b><span>Our bet: people share Inky's lines the way they share a good roast.</span></div>
+    <div><b>A Ryzen AI showcase</b><span>Only an idea so far. Ryzen AI laptops need apps that use the NPU, and AMD is the natural partner.</span></div>
+  </div>
+</section>
+
+<!-- 11 · competition -->
+<section class="slide s11">
+  <div class="chrome"><span><b>Inky</b> · competition</span><span>11</span></div>
+  <h2 class="h">The category blocks by list or by timer.<br>Inky judges relevance, on the device.</h2>
+  <div class="grid2">
+    <div class="q tr"><h3>Relevance, in the cloud</h3><p>A general AI assistant could judge your switches, but every window title would go to a server, and every call would cost money.</p></div>
+    <div class="q br"><h3>Inky</h3><p>Knows the task and judges each switch against it, on the laptop. Window titles never leave it.</p></div>
+    <div class="band"><h3>Lists and timers</h3><p>You decide in advance what's banned and when. The app or the timer enforces it. They don't ask what the site is for.</p><div class="names"><span>Freedom</span><span>Cold Turkey</span><span>Opal</span><span>Forest</span></div></div>
+  </div>
+  <div class="ax y1">Judgement in the cloud</div>
+  <div class="ax y2">Judgement on the device</div>
+  <div class="ax x1">Blocklist or timer</div>
+  <div class="ax x2">Relevance to your task</div>
+  <div class="side"><b>Why we win</b><p>Lists fail both ways on sites like YouTube; our keyword baseline shows how (slide 3). Cloud AI costs money for every switch and sends titles off the device.</p><b>What compounds</b><p>The relevance policy and its labelled data, which real sessions will keep growing, and a character people remember.</p></div>
+</section>
+
+<!-- 12 · traction + roadmap + team -->
+<section class="slide s12">
+  <div class="chrome"><span><b>Inky</b> · roadmap and team</span><span>12</span></div>
+  <h2 class="h">Built in one day. Here's what comes next.</h2>
+  <div class="built">
+    <div class="kick">11 Dec 2026 · LOCAL HACK | Copernicus Berlin × AMD</div>
+    <ul>
+      <li><b>Native Mac app in the notch</b><span>SwiftUI</span></li>
+      <li><b>iPhone, via Shortcuts and an NFC tag</b><span>no app store needed</span></li>
+      <li><b>Gremlin-Judge, our fine-tuned model</b><span>510 MB · 6,000 examples</span></li>
+      <li><b>Inky's voice library</b><span>649 pre-made clips</span></li>
+      <li><b>Tests</b><span>703 Python · 60 Swift</span></li>
+    </ul>
+  </div>
+  <div class="road">
+    <div class="kick">Next</div>
+    <div class="st">
+      <div><i>First</i><p><b>Design partners.</b> Two or three universities or bootcamps with real students in exam season. The number to prove: focus minutes per session, week after week.</p></div>
+      <div><i>Then</i><p><b>Pro.</b> Phone, the full voice pack and report history, at a student price.</p></div>
+      <div><i>Then</i><p><b>Windows on Ryzen AI.</b> Point Inky at NPU builds of the models in Lemonade. Not tested yet.</p></div>
+    </div>
+  </div>
+  <div class="team">
+    <div><b>Ansor Juraev</b><span>Founder · also founder of FormzoAI</span></div>
+    <div><b>Alan</b><span>Team</span></div>
+    <div><b>Youssef</b><span>Team</span></div>
+  </div>
+</section>
+
+<!-- 13 · ask -->
+<section class="slide s13">
+  <div class="chrome"><span><b>Inky</b> · the ask</span><span>13</span></div>
+  <div class="kick">The ask</div>
+  <h1>We're raising a pre-seed round,<br>and looking for <em>partners.</em></h1>
+  <div class="asks">
+    <div><b>Pre-seed investors</b><span>To take Inky from a one-day build to a product students use in exam season.</span></div>
+    <div><b>Design-partner universities</b><span>Bootcamps and universities who want to test it with a real cohort.</span></div>
+    <div><b>An AMD Ryzen AI pilot</b><span>Run Gremlin-Judge on a Ryzen AI NPU and show what an on-device coach can do.</span></div>
+  </div>
+  <div class="last"><q>Netflix. During a Pomodoro. Daring.</q><span>Inky, level 1</span></div>
+  <div class="links"><div>github.com/Inky-Hack/inky</div><div><span>site</span> inky-hack.github.io/inky/site</div><div><span>film</span> github.com/Inky-Hack/inky/releases/tag/inky-film-v1</div></div>
+</section>
+
+</div>
+</body>
+</html>
